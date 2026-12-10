@@ -3,24 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What Colleges Help Low-Income Students More?</title>
+    <title>The 30-Hour Wall</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>What Colleges Help Low-Income Students More?</h1>
-        <div id="controls">
-            X: <select id="xVariable" class="variable"></select>
-            Y: <select id="yVariable" class="variable"></select>
-            size: <select id="sizeVariable" class="variable"></select>
-            <p>Minimum students / college:<span id="value-time">200</span><input type="range" id="minSlider" min="50" max="3000" step="50" value="200"></p>
-        </div>
-        <div id="vis"></div>
+        <h1>The 30-Hour Wall | CMSC 471 Final Project | Aidan Henry</h1>
+
+        <p>The Western States is the worlds longest running 100 mile race. All runners must complete this within a 30 hour period. Two interactive tools are available on this page. One demonstrates how results have been distributed relative to the 30 hour time limit between 2014 and 2024. The other is an interactive version of a single year’s data from throughout the race.</p>
+
+        <h2>Finish times, 2014&ndash;2024</h2>
+        <div id="ridge-chart"></div>
+
+        <h2>Race replay: <span id="year-readout">2024</span></h2>
+        <div id="replay-chart"></div>
+        <p>
+            <button id="play">&#9654; Play</button>
+            <input id="scrub" type="range" min="0" max="100" step="0.5" value="100">
+            <span id="mile-label">100 mi</span>
+            <span id="replay-count" class="note">Top 15 &middot; 2024</span>
+        </p>
+
+        <h2>References</h2>
+        <ul>
+            <li>Western States Endurance Run. <a href="https://www.wser.org/results/">Race results</a> and <a href="https://www.wser.org/splits/">aid-station splits</a>.</li>
+            <li>Thoburn, Chris, and contributors. <em>wser-open-dataset</em>. <a href="https://github.com/runspired/wser-open-dataset">github.com/runspired/wser-open-dataset</a>. MIT license.</li>
+            <li>Bostock, Mike. <em>D3.js</em>, v7.9.0. <a href="https://d3js.org">d3js.org</a>. ISC license.</li>
+        </ul>
     </div>
-    <div id="tooltip" style="display:none"></div>
-    
-    <!-- Load D3.js -->
+
+    <div id="tooltip"></div>
     <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
